@@ -120,6 +120,22 @@ button:not(:disabled):hover { border-color:#c1a677; }
 .share-view h2 { margin-bottom:12px; }
 .copy-field { width:100%; background:#111d28; color:var(--ivory); border:1px solid #657079; font:inherit; margin:8px 0 0; }
 .shared .layout,[hidden] { display:none!important; }
+.pick {display:block; padding:0; cursor:default;}
+.pick-choice {display:flex; align-items:center; gap:8px; padding:8px 10px; min-height:40px; cursor:pointer;}
+.pick-choice input {margin:0;}
+.pick-choice .summoner-avatar {margin-inline-end:.32em;}
+.pick-info {display:none; padding:0 10px 9px 34px;}
+.people.show-info .pick-info {display:block;}
+.pick-info .player-link {color:var(--teal); font-size:13px;}
+.formation-tools {display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.formation-tools .balance {margin:0;}
+#formation-note {margin:3px 0 8px;}
+#settle {margin:0; padding:5px 10px 9px; border:1px solid var(--border);}
+#settle legend {padding:0 4px; font-size:14px; color:var(--muted);}
+#settle [data-outcome=a] {color:#a8e9df;}
+#settle [data-outcome=b] {color:#f3b4c7;}
+.mobile-bar {display:none;}
+.history .hint {margin:8px 0;}
 footer { font-size:12px; color:var(--muted); margin-top:17px; }
 a { color:var(--gold); text-underline-offset:3px; }
 @media(max-width:780px) {
@@ -154,4 +170,16 @@ a { color:var(--gold); text-underline-offset:3px; }
 }
 @media(max-width:360px) {
   .people { grid-template-columns:1fr; }
+}
+@media(max-width:780px){
+  main {padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+  .people {max-height:42vh;}
+  .people .pick {padding:0;}
+  .pick-choice {min-height:44px; padding:7px 6px;}
+  .mobile-bar {position:fixed; z-index:3; bottom:0; left:0; right:0; display:flex; gap:10px;
+    align-items:center; justify-content:space-between; padding:7px 14px calc(7px + env(safe-area-inset-bottom));
+    color:var(--ivory); background:#11212c; border-top:1px solid #827454; box-shadow:0 -3px 14px #080d1644;}
+  .mobile-bar button {min-height:38px; padding:5px 14px; color:var(--gold); border-color:#8f7953;}
+  .shared .mobile-bar {display:none;}
+  #mode-title,#round-title {scroll-margin-top:12px;}
 }

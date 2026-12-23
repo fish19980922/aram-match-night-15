@@ -12,7 +12,7 @@
     return item;
   };
   function lobbyInfo() {
-    return {title:"大乱斗开团邀请", caption:"分队、轮换、实力榜和队友留言", cta:"进入分队大厅", target:releaseUrl(lobby), rows:[], kind:"lobby"};
+    return {title:"大乱斗开团邀请", caption:"分队、轮换、实力榜和队友留言", cta:"进入分队大厅", target:new URL("join.html",lobby).href, rows:[], kind:"lobby"};
   }
   function roundInfo(value) {
     const game = typeof parseShared === "function" && parseShared(value || "");

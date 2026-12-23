@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海克斯集团</title>
+<meta name="description" content="进入海克斯集团分队大厅">
+<meta property="og:title" content="海克斯集团"><meta property="og:description" content="进入大乱斗分队大厅">
+<meta property="og:image" content="https://fish19980922.github.io/aram-match-night-15/group-cover.jpg">
+<script>
+  const lobbyUrl = new URL("./", location.href);
+  lobbyUrl.search = location.search;
+  lobbyUrl.searchParams.delete("v");
+  lobbyUrl.searchParams.set("open", Date.now().toString(36));
+  lobbyUrl.hash = location.hash;
+  location.replace(lobbyUrl.href);
+</script>
+</head>
+<body><a href="./">进入海克斯集团分队大厅</a></body>
+</html>
