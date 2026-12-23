@@ -25,6 +25,8 @@ function showRanking(){
   }
 }
 function showPlayer(p){
+  const customLink=byId("custom-link");
+  if(customLink)customLink.hash="p-"+p.tag;
   document.title=p.name+" · 选手介绍";
   byId("page-title").textContent=p.name;
   byId("page-subtitle").textContent="#"+p.tag+"　·　"+textRank(p)+"　·　"+p.coverage+"/3 家有效估分";
