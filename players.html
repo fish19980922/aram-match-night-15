@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101e28">
+<title>选手实力榜 · 自定义大乱斗</title><link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="players.css">
+<script defer src="rank-data.js"></script><script defer src="players.js"></script>
+</head>
+<body><main class="scout">
+<nav class="section-nav" aria-label="大厅导航"><a href="./">分队大厅</a><a href="players.html" id="rank-link">选手实力榜</a></nav>
+<header class="scout-hero"><div><h1 id="page-title">选手实力榜</h1><p id="page-subtitle">海克斯大乱斗 · 三平台估分</p></div></header>
+<section id="ranking" class="panel" aria-labelledby="ranking-title" hidden>
+<div class="rank-heading"><h2 id="ranking-title">群内综合排名</h2><p id="coverage" class="hint"></p></div>
+<details class="method"><summary>排名怎么算</summary><p>每两名选手只比两人都有分的平台。每个平台高分得 1，平分各得 0.5，先对共同平台取平均，再对可比较的对手取平均。按这个值从高到低排，同值并列。仅有一家给分或有对手无法比较时标为暂排，三家都缺分则待查。</p><p>各站给出的是匹配水平估算。组队、样本量和更新时间都可能影响分数。群内自定义战绩单独展示，分队仍按原来的自定义战绩模型计算。</p></details>
+<div class="rank-grid" id="rank-list"></div></section>
+<section id="profile" hidden><div class="profile-grid">
+<section class="panel"><h2>选手介绍</h2><p id="player-style" class="player-style"></p><div id="profile-facts" class="facts"></div></section>
+<section class="panel"><h2>三平台查分</h2><div id="ratings" class="rating-list"></div></section>
+</div><section id="comments" class="panel comment-panel"><h2>选手留言</h2><p class="hint" id="comment-note"></p><div id="comments-ui"></div></section></section>
+<p id="invalid" class="panel" hidden>没有找到这位选手。<a href="players.html">返回实力榜</a></p>
+<footer>本次整理于 2026 年 12 月 23 日。自定义记录覆盖 12 月 4 日至 22 日。</footer>
+</main></body></html>
