@@ -33,6 +33,7 @@
     }
     if (url.searchParams.has("lineup")) return roundInfo(url.searchParams.get("lineup")) || lobbyInfo();
     const name = url.pathname.split("/").pop();
+    if (name==="matches.html") return window.nightReportShare?.(lobby) || null;
     if (name==="custom.html") return {title:"自定义实力榜",caption:"用群内自定义战绩，看大家的实战表现。",cta:"打开自定义榜",target:releaseUrl(lobby+"custom.html"),rows:[],kind:"board"};
     if (name==="players.html") {
       const tag = url.searchParams.get("player");
@@ -147,7 +148,11 @@
   async function openInvite(trigger){
     const info=context(trigger.dataset.invite==="round");if(!info)return;
     current=info;lastTrigger=trigger;const key=++generation;
-    field.hidden=true;imageLink.hidden=true;download.hidden=true;status.textContent="正在准备邀请卡…";
+    const isReport=info.kind==="report";
+    heading.textContent=isReport?"群战报卡":"群分享卡";
+    download.textContent=isReport?"保存战报图":"保存邀请图";
+    copy.textContent=isReport?"复制战报链接和摘要":"复制邀请文字";
+    field.hidden=true;imageLink.hidden=true;download.hidden=true;status.textContent=isReport?"正在生成战报卡…":"正在准备邀请卡…";
     if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal();}else dialog.setAttribute("open","");
     close.focus();
     try{

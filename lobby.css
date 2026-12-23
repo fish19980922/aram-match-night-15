@@ -183,3 +183,5 @@ a { color:var(--gold); text-underline-offset:3px; }
   .shared .mobile-bar {display:none;}
   #mode-title,#round-title {scroll-margin-top:12px;}
 }
+
+.ledger-entry {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.ledger-entry a,#settle a {display:inline-block;color:var(--gold);text-decoration:none;border:1px solid #796d52;border-radius:3px;padding:7px 12px;background:#17252c}.ledger-entry a:hover,#settle a:hover {border-color:var(--gold)}
