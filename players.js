@@ -27,7 +27,7 @@ function showRanking(){
 function showPlayer(p){
   const customLink=byId("custom-link");
   if(customLink)customLink.hash="p-"+p.tag;
-  document.title=p.name+" · 选手介绍";
+  document.title="海克斯集团｜"+p.name+"的选手档案";
   byId("page-title").textContent=p.name;
   byId("page-subtitle").textContent="#"+p.tag+"　·　"+textRank(p)+"　·　"+p.coverage+"/3 家有效估分";
   byId("profile").hidden=false;byId("player-style").textContent=p.style;

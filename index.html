@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>自定义大乱斗 · 群内分队器</title><meta name="description" content="勾选到场玩家，自动平衡双方、逐局轮换，分享本局名单。"><meta property="og:title" content="自定义大乱斗 · 群内分队器"><meta property="og:description" content="选到场玩家与玩法，锁定分队，把本局名单发给对战群。">
+<title>海克斯集团｜大乱斗分队大厅</title>
+<meta name="description" content="今天谁来打？勾选到场队友，分好阵容，一局结束自动轮换。">
+<meta property="og:site_name" content="海克斯集团"><meta property="og:type" content="website">
+<meta property="og:title" content="海克斯集团｜大乱斗分队大厅"><meta property="og:description" content="今天谁来打？勾选到场队友，分好阵容，一局结束自动轮换。">
+<meta property="og:image" content="https://fish19980922.github.io/aram-match-night-15/group-cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="海克斯集团 · 自定义大乱斗">
+<script defer src="qrcode.js"></script><script defer src="invite.js"></script>
 <meta name="theme-color" content="#101e28"><link rel="preload" as="image" href="arena-banner.webp"><link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="players.css">
 </head>
 <body>
 <main>
-<nav class="section-nav" aria-label="大厅导航"><a href="./" aria-current="page">分队大厅</a><a href="players.html">三平台实力榜</a><a href="custom.html">自定义实力榜</a></nav>
-<header><div><h1>自定义大乱斗分队</h1><p>按今天的到场名单分队，逐局轮换。</p></div><time id="date"></time></header>
+<nav class="section-nav" aria-label="大厅导航"><a href="./" aria-current="page">分队大厅</a><a href="players.html">三平台实力榜</a><a href="custom.html">自定义实力榜</a><button type="button" class="invite-trigger" data-invite="page">群分享卡</button></nav>
+<header><div><h1>自定义大乱斗分队</h1><p>海克斯集团 · 按今天的到场名单分队，逐局轮换。</p></div><time id="date"></time></header>
 <section id="shared-round" class="panel share-view" hidden></section><div class="layout">
 <section class="panel" aria-labelledby="attendance-title">
 <div class="line"><h2 id="attendance-title">到场玩家</h2><div class="inline-buttons"><button type="button" id="all" class="link-btn">全选</button><button type="button" id="clear" class="link-btn">清空勾选</button></div></div>
@@ -27,7 +32,7 @@
 <section class="team b"><h3>B 队 <small id="b-count"></small></h3><ul id="b"></ul></section>
 </div><div class="wait-box"><h3 id="rest-title"></h3><p id="rest"></p></div></div>
 <p id="pending" class="next-note" hidden></p>
-<div class="actions"><button type="button" id="start" class="primary">锁定本局 · 开始</button><button type="button" id="finish" class="primary" hidden>本局结束 · 自动轮换</button><button type="button" id="cancel" class="link-btn" hidden>取消开局</button><button type="button" id="share" class="link-btn" hidden>复制本局链接</button><p id="action-note" class="hint"></p></div>
+<div class="actions"><button type="button" id="start" class="primary">锁定本局 · 开始</button><button type="button" id="finish" class="primary" hidden>本局结束 · 自动轮换</button><button type="button" id="cancel" class="link-btn" hidden>取消开局</button><button type="button" id="round-invite" class="link-btn" data-invite="round" hidden>本局邀请卡</button><button type="button" id="share" class="link-btn" hidden>复制本局链接</button><p id="action-note" class="hint"></p></div>
 </div></section>
 <details class="panel history"><summary id="history-title">今日已完成对局</summary><ol id="history"></ol><button type="button" id="undo" class="link-btn" hidden>撤回上一局结算</button></details>
 </div></div>
@@ -294,6 +299,7 @@ function render(){
   byId("pending").hidden=!nextChanged;
   if(nextChanged)byId("pending").textContent="下局设置已保存，到场 "+count[present]+" 人，"+state.mode+"。本局双方名单已锁定。";
   byId("start").hidden=!!state.active;byId("start").disabled=!preview;
+  byId("round-invite").hidden=!state.active;
   byId("share").hidden=!state.active;byId("share").textContent=location.protocol==="file:"?"复制本局名单":"复制本局链接";byId("copy-field").hidden=true;byId("finish").hidden=!state.active;byId("cancel").hidden=!state.active;
   byId("action-note").textContent=state.active?"打完再结算。中途更改到场名单，会在下一局生效。":"只有已结束的对局才计入出场次数和候场轮换。";
   renderHistory();
@@ -354,6 +360,7 @@ function showShared(value){
   const link=element("a","打开分队器");link.href=home.href;
   if(!info){panel.append(element("h2","名单链接不完整"),element("p","请房主重新复制本局链接。"),link);return;}
   const {round,date,number}=info;
+  document.title="海克斯集团｜第 "+number+" 局 · "+round.mode;
   document.querySelector("header p").textContent="房主分享的本局名单";
   byId("date").dateTime=date;byId("date").textContent=date.replaceAll("-",".");
   panel.append(element("h2","第 "+number+" 局 · "+round.mode),element("p",balanceDescription(round),"balance"));
