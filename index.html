@@ -82,7 +82,7 @@ button:not(:disabled):hover { border-color:#c1a677; }
 .who .tag,.games { display:inline-block; margin-left:6px; }
 .style-note { display:block; color:#c1ced2; font-weight:400; font-size:13px; line-height:1.55; margin-top:4px; overflow-wrap:anywhere; text-wrap:pretty; }
 .pair-note { padding:11px 0 0; margin-top:12px; border-top:1px solid #39464d; color:#d7c6a1; }
-.modes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:15px 0 8px; }
+.modes { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:15px 0 8px; }
 .modes button { position:relative; min-height:43px; padding:7px 4px; font-weight:650; letter-spacing:.04em; background:#13212c; }
 .modes button[aria-pressed=true] { border-color:#d1b277; color:#f8deb0; background:linear-gradient(180deg,#39352d,#26292b); box-shadow:inset 0 -2px #cca96a; }
 .round { margin-top:22px; padding-top:18px; border-top:1px solid #414a4d; }
@@ -134,7 +134,7 @@ a { color:var(--gold); text-underline-offset:3px; }
   .panel { padding:16px; }
   .people { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:42vh; }
   h2 { font-size:20px; }
-  .modes { margin-top:12px; }
+  .modes { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:12px; }
   .round { margin-top:16px; padding-top:14px; }
 }
 @media(max-width:490px) {
@@ -194,7 +194,10 @@ a { color:var(--gold); text-underline-offset:3px; }
 <script>
 "use strict";
 const model = JSON.parse(document.getElementById("model").textContent);
-const modes = {"4打4":[4,4],"4打5":[4,5],"3打4":[3,4],"3打5":[3,5]};
+// The index in this table is stored in previously shared links. Append new modes.
+const modes = {"4打4":[4,4],"4打5":[4,5],"3打4":[3,4],"3打5":[3,5],"5打5":[5,5],"3打3":[3,3]};
+const modeOrder = ["3打3","4打4","5打5","3打4","3打5","4打5"];
+const historicalGames = {"3打3":8,"4打4":7,"5打5":6,"3打4":15,"3打5":5,"4打5":23};
 const profiles={"13747": "目前只录到一局，13杀30助攻，参与队友击杀的次数比自己拿人头多。", "13948": "录到的4场全是以四打五，其中一场拿了44杀，人数吃亏时也能撑起火力。", "20672": "6场里打出过23杀31助攻，也有9杀39助攻的胜局，收人头和帮队友都能接。", "35088": "能换着角色赢，一场0杀35助攻配合队友，换到3打3又以33杀拿下MVP。", "42363": "常是队里的主要击杀点，65场拿了19次MVP，4打5还赢过一局59杀。", "45727": "少人局照样敢扛主输出，一场4打5轰出57杀和19.68万英雄伤害。", "55366": "习惯跟队友一起集火，和魚赢下4打5那场拿了58助攻，还打出8.64万英雄伤害。", "63576": "擅长给队友接上击杀，赢下的一场4打5里只死4次，拿了69次助攻。", "67048": "杀得多时也能和队友打配合，五人方输掉的一局仍拿了25杀40助攻。", "73467": "能随阵容换打法，有一场是5杀52助攻，另一场自己打出11.55万英雄伤害。", "73728": "团战贡献常落在助攻上，四人方输的一局仍有51助攻、8.90万英雄伤害。", "81702": "既能收人头也能帮队友收尾，打过29杀24助攻，也打过9杀42助攻。", "82278": "长局能持续磨血，53分钟的3打3打出36.01万英雄伤害，拿到败方最佳。", "83574": "4场里两次拿到败方最佳，逆风的一局仍打出全队最高的7.85万英雄伤害。", "89459": "赢局时往往是主攻手，10场里的3场胜局，MVP全是他的。"};
 const players = model.names.map((id,index) => {
   const [name,tag] = id.split("#");
@@ -313,7 +316,7 @@ function arrange(present, mode, rounds, stats) {
 function balanceDescription(round){
   const {edge,spread}=predict(round.a,round.b),magnitude=Math.abs(edge);
   const label=magnitude<=0.23 ? "双方实力接近" : (edge>0?"A 队":"B 队")+(magnitude<=0.60?"略占优":"优势较明显");
-  const dataNote=round.mode==="3打5"?"3打5 历史样本 5 场":(spread>0.57?"历史样本波动较大":"按历史自定义战绩估算");
+  const dataNote=round.mode+" 历史样本 "+historicalGames[round.mode]+" 场"+(spread>0.57?"，估算波动较大":"");
   return label+" · "+dataNote;
 }
 const prefix="wegame-attendance-v2", latestKey=prefix+"-date";
@@ -384,7 +387,7 @@ const checkboxes=players.map(p=>{
   who.append(element("span",p.name,"name"),element("span","#"+p.tag,"tag"),games,element("span",p.style,"style-note"));
   label.append(input,who);byId("roster").append(label);return {label,input,games};
 });
-const modeButtons=Object.keys(modes).map(mode=>{
+const modeButtons=modeOrder.map(mode=>{
   const b=element("button",mode);b.type="button";b.addEventListener("click",()=>update(s=>{s.mode=mode;}));
   byId("modes").append(b);return [mode,b];
 });
