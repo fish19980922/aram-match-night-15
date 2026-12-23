@@ -9,7 +9,7 @@
 <meta property="og:title" content="海克斯集团"><meta property="og:description" content="今天谁来打？勾选到场队友，分好阵容，一局结束自动轮换。">
 <meta property="og:image" content="https://fish19980922.github.io/aram-match-night-15/group-cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="海克斯集团 · 自定义大乱斗">
 <link rel="icon" type="image/jpeg" href="group-cover.jpg">
-<script defer src="qrcode.js"></script><script defer src="invite.js"></script>
+<script src="player-media.js"></script><script defer src="qrcode.js"></script><script defer src="invite.js"></script>
 <meta name="theme-color" content="#101e28"><link rel="preload" as="image" href="arena-banner.webp"><link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="players.css">
 </head>
 <body>
@@ -212,6 +212,7 @@ function element(tag,text,className){
 }
 function playerLink(player,className="player-link") {
   const link=element("a",player.name,className); link.href="players.html?player="+player.tag;
+  link.prepend(summonerAvatar(player.name,player.tag));
   link.title="查看 "+player.name+" 的介绍与留言"; return link;
 }
 function listNames(mask){return members(mask).map(p=>p.name).join("、");}
