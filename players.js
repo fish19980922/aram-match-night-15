@@ -116,7 +116,9 @@ async function openThread(tag){
     const generation=++readGeneration;busy=true;more.disabled=refresh.disabled=true;
     if(!append)status.textContent="正在读取留言…";
     try{
-      const result=await request(endpoint+(append&&cursor?"?before="+encodeURIComponent(cursor):""));
+      const url=new URL(endpoint);url.searchParams.set("updated",String(Date.now()));
+      if(append&&cursor)url.searchParams.set("before",cursor);
+      const result=await request(url.href);
       if(generation!==readGeneration)return;
       if(!append){visible=new Set();list.replaceChildren();}
       for(const comment of result.items){if(!visible.has(comment.id)){list.append(row(comment));visible.add(comment.id);}}
