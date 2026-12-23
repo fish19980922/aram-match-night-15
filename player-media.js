@@ -2,7 +2,6 @@
 
 // Tags verified against the December 23 WeGame recording.
 const wegamePortraitTags = new Set(["20672", "35088", "42363", "45727", "67048", "73728", "81702", "82278", "83574", "89459"]);
-const wegameCareerTags = new Set(["13948", "20672", "35088", "42363", "45727", "55366", "63576", "67048", "73467", "73728", "81702", "89459"]);
 
 function summonerAvatar(name, tag) {
   const badge = document.createElement("span");

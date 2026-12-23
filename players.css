@@ -61,34 +61,12 @@
 @media(max-width:550px){.rank-grid{grid-template-columns:1fr;gap:6px;}.rank-card{min-height:58px;}.rank-heading h2{font-size:19px;}}
 
 .summoner-avatar {
-  --diameter: 30px;
   display: inline-grid; place-items: center; position: relative; overflow: hidden;
-  flex: none; width: var(--diameter); height: var(--diameter); border-radius: 50%;
-  border: 1px solid #877858; background: #203540; color: var(--gold);
-  font: 600 calc(var(--diameter) * .46)/1 var(--serif); vertical-align: middle;
+  width: 1em; height: 1em; margin-inline-end: .32em; vertical-align: -.12em;
+  border-radius: 50%; background: #203540; color: var(--gold);
+  box-shadow: inset 0 0 0 1px #877858;
 }
-.summoner-avatar::before {content: attr(data-initial);}
+.summoner-avatar::before {content: attr(data-initial); font: 600 .66em/1 var(--serif); letter-spacing: 0;}
 .summoner-avatar img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
-.player-link .summoner-avatar,.custom-table .summoner-avatar {margin-right: .45em;}
-.rank-card {grid-template-columns: 1.7rem 36px minmax(0,1fr);}
-.rank-card .summoner-avatar {--diameter: 36px;}
-.scout .player-hero {display: grid; gap: 18px; align-items: center; padding: clamp(16px,2.3vw,28px);}
-.player-hero > div {min-width: 0;}
-.player-hero h1 {margin: 8px 0;}
-.player-hero .summoner-avatar {--diameter: 48px;}
-.scout .player-hero.with-career {grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); background: linear-gradient(112deg,#162934,#0b131a);}
-.wegame-career {margin: 0; width: 100%; max-width: 720px; justify-self: end;}
-.wegame-career img {display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 4px 16px #080c1290;}
-.wegame-career figcaption,.career-note {display: block; margin-top: 7px; color: var(--muted); font-size: 13px;}
-.wegame-career figcaption {text-align: right;}
-@media(max-width:700px){
-  .scout .player-hero.with-career {grid-template-columns: 1fr; gap: 12px;}
-  .player-hero > div {display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; column-gap: 12px;}
-  .player-hero .summoner-avatar {grid-row: 1 / 3;}
-  .player-hero h1 {margin: 0 0 4px;}
-  .career-note {grid-column: 1 / -1;}
-}
-@media(max-width:550px){
-  .custom-table .summoner-avatar {--diameter: 22px; margin-right: 3px;}
-  .player-link .summoner-avatar {--diameter: 24px;}
-}
+.scout .player-hero {min-height: 0; padding: clamp(16px,2.3vw,28px); background: var(--panel);}
+.player-hero h1 {margin: 0 0 .2em;}

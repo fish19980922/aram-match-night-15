@@ -19,32 +19,20 @@ function showRanking(){
     const card=element("a",undefined,"rank-card");card.href="players.html?player="+p.tag;
     const where=element("span",p.rank===null?"—":String(p.rank),"place");
     const body=element("div"),name=element("strong",p.name);
+    name.prepend(summonerAvatar(p.name,p.tag));
     name.append(element("span","#"+p.tag,"card-tag"));
     body.append(name,element("small",(p.provisional&&p.rank!==null?"暂排 · ":"")+p.coverage+"/3 家有效估分 · "+p.matches+" 场自定义"));
-    card.append(where,summonerAvatar(p.name,p.tag),body);list.append(card);
+    card.append(where,body);list.append(card);
   }
 }
 function showPlayer(p){
   const customLink=byId("custom-link");
   if(customLink)customLink.hash="p-"+p.tag;
   document.title="海克斯集团｜"+p.name+"的选手档案";
-  byId("page-title").textContent=p.name;
+  const title=byId("page-title");
+  title.replaceChildren(summonerAvatar(p.name,p.tag),p.name);
+  title.closest("header").classList.add("player-hero");
   byId("page-subtitle").textContent="#"+p.tag+"　·　"+textRank(p)+"　·　"+p.coverage+"/3 家有效估分";
-  const hero=byId("page-title").closest("header");
-  hero.classList.add("player-hero");
-  const identity=byId("page-title").parentElement;
-  identity.prepend(summonerAvatar(p.name,p.tag));
-  if(wegameCareerTags.has(p.tag)){
-    const banner=element("figure",undefined,"wegame-career");
-    const art=element("img");
-    art.alt=p.name+"#"+p.tag+" 的 WeGame 生涯横幅";
-    art.width=720;art.height=200;art.src="career-"+p.tag+".webp";
-    banner.append(art,element("figcaption","WeGame 个人生涯 · 2026 年 12 月 23 日"));
-    hero.classList.add("with-career");hero.append(banner);
-  }else{
-    const reason=p.tag==="13747"?"本次 WeGame 搜索没有找到该 ID。":"该选手在 WeGame 设置了生涯查询权限。";
-    identity.append(element("small",reason,"career-note"));
-  }
   byId("profile").hidden=false;byId("player-style").textContent=p.style;
   const facts=[["自定义出场",p.matches+" 场"],["自定义胜负",p.wins+" 胜 "+(p.matches-p.wins)+" 负"],["WeGame 场均评价",p.avg.toFixed(1)],["最佳表现",p.mvp+" 次 MVP · "+p.svp+" 次 SVP"]];
   for(const [label,value] of facts){
