@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自定义大乱斗 · 群内分队器</title><meta name="description" content="勾选到场玩家，自动平衡双方、逐局轮换，分享本局名单。"><meta property="og:title" content="自定义大乱斗 · 群内分队器"><meta property="og:description" content="选到场玩家与玩法，锁定分队，把本局名单发给对战群。">
+<meta name="theme-color" content="#101e28"><link rel="preload" as="image" href="arena-banner.webp"><style>
+:root {
+  color-scheme: dark;
+  --arena-art: url("arena-banner.webp");
+  --ink: #080f16;
+  --panel: #101e28;
+  --border: #394551;
+  --muted: #adbdc5;
+  --gold: #e5c78a;
+  --teal: #8ce0d5;
+  --ivory: #f0e8d7;
+  --serif: "Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  font: 16px/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  color: #e2e8e9;
+  background: var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 82% 0%,#173140 0%,transparent 57%),linear-gradient(125deg,#111820,#080f16 54%,#101920);
+}
+main { max-width: 1270px; margin: auto; padding: 25px clamp(16px,3vw,46px) 38px; }
+h1,h2,h3,p { margin: 0; }
+header {
+  isolation: isolate; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: clamp(182px,19vw,240px); margin-bottom: 20px; padding: 25px clamp(20px,4vw,58px);
+  border: 1px solid #71664d; border-bottom: 2px solid #bca16e;
+  background-color: #10212b;
+  background-image: linear-gradient(90deg,rgba(5,13,19,.62),rgba(5,13,19,.23) 42%,transparent 69%),var(--arena-art);
+  background-position: center,center 55%; background-size: cover;
+  box-shadow: 0 12px 40px #02070b55;
+}
+header::before {
+  content: ""; position: absolute; inset: 8px; pointer-events: none;
+  background: linear-gradient(#c7aa70,#c7aa70) left top / 36px 1px no-repeat,
+    linear-gradient(#c7aa70,#c7aa70) left top / 1px 21px no-repeat,
+    linear-gradient(#c7aa70,#c7aa70) right bottom / 36px 1px no-repeat,
+    linear-gradient(#c7aa70,#c7aa70) right bottom / 1px 21px no-repeat;
+}
+header time { order:-1; display:flex; align-items:center; gap:10px; color:#edd399; font:600 13px/1.4 Georgia,serif; letter-spacing:.16em; font-variant-numeric:tabular-nums; }
+header time::before { content:""; width:23px; height:1px; background:#c6a96d; }
+header h1 { color:#ffefd2; font-family:var(--serif); font-size:clamp(32px,4.5vw,58px); line-height:1.2; letter-spacing:.045em; margin:9px 0; text-shadow:0 2px 18px #02070b; }
+header p { color:#e0e5e3; font-size:15px; text-shadow:0 1px 8px #040a10; }
+.layout { display:grid; grid-template-columns:minmax(285px,.87fr) minmax(0,1.7fr); gap:18px; align-items:start; }
+.panel {
+  padding:clamp(16px,1.7vw,24px); min-width:0; position:relative;
+  background:linear-gradient(125deg,#152531,#101d27 42%,#101b24);
+  border:1px solid var(--border); box-shadow:0 6px 19px #03080c38;
+}
+.panel::before { content:""; position:absolute; left:-1px; top:-1px; width:32px; height:2px; background:#c5a46c; pointer-events:none; }
+h2 { display:flex; align-items:center; gap:9px; color:var(--ivory); font:700 22px/1.4 var(--serif); letter-spacing:.03em; }
+h2::before { content:""; display:inline-block; flex:none; width:7px; height:7px; border:1px solid #d7b77e; background:#c0a36833; transform:rotate(45deg); }
+h3 { font-size:17px; }
+.line,.round-heading,.actions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.count,.hint,.state { font-size:13px; color:var(--muted); }
+.inline-buttons { display:flex; gap:12px; align-items:center; }
+button { font:inherit; min-height:40px; border:1px solid #53626c; border-radius:3px; cursor:pointer; background:#172632; color:#e1e8e9; padding:7px 13px; }
+button:disabled { cursor:default; opacity:.52; }
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible { outline:2px solid #f8d49b; outline-offset:3px; }
+button:not(:disabled):hover { border-color:#c1a677; }
+.link-btn { min-height:30px; padding:4px 2px; border:0; background:none; color:var(--gold); font-size:13px; }
+.link-btn:hover { text-decoration:underline; text-underline-offset:4px; }
+.att-tools { margin:8px 0 9px; }
+.roster-shell summary,.history summary { cursor:pointer; color:var(--gold); }
+.roster-shell summary { font-size:13px; margin-bottom:9px; }
+.people { display:grid; grid-template-columns:1fr; gap:6px; overflow:auto; max-height:64vh; padding:2px 5px 2px 2px; scrollbar-color:#536671 #111d26; scrollbar-width:thin; }
+.pick { display:flex; align-items:flex-start; gap:9px; min-width:0; padding:9px 10px; cursor:pointer; background:#101b24; border:1px solid #34414b; border-left:2px solid #44535d; border-radius:2px; }
+.pick:hover { border-color:#6c797d; }
+.pick.on { background:linear-gradient(110deg,#1b353a,#142731); border-color:#3d6768; border-left-color:#79cfc4; }
+.pick input { flex:none; margin:3px 0 0; width:16px; height:16px; accent-color:#7ccfc1; cursor:pointer; }
+.who { min-width:0; }
+.name { display:inline; color:#f0f1ed; font-size:15px; font-weight:650; overflow-wrap:anywhere; }
+.tag,.games { color:#aabcc4; font-size:12px; font-variant-numeric:tabular-nums; }
+.who .tag,.games { display:inline-block; margin-left:6px; }
+.style-note { display:block; color:#c1ced2; font-weight:400; font-size:13px; line-height:1.55; margin-top:4px; overflow-wrap:anywhere; text-wrap:pretty; }
+.pair-note { padding:11px 0 0; margin-top:12px; border-top:1px solid #39464d; color:#d7c6a1; }
+.modes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:15px 0 8px; }
+.modes button { position:relative; min-height:43px; padding:7px 4px; font-weight:650; letter-spacing:.04em; background:#13212c; }
+.modes button[aria-pressed=true] { border-color:#d1b277; color:#f8deb0; background:linear-gradient(180deg,#39352d,#26292b); box-shadow:inset 0 -2px #cca96a; }
+.round { margin-top:22px; padding-top:18px; border-top:1px solid #414a4d; }
+.round-heading { padding-bottom:13px; }
+.state { display:inline-flex; align-items:center; gap:6px; color:#d3bd94; background:#252b2d; border:1px solid #5e594c; border-radius:2px; padding:2px 8px; white-space:nowrap; }
+.state::before { content:""; width:5px; height:5px; background:currentColor; transform:rotate(45deg); }
+.state.live { color:#9ae1c9; background:#183730; border-color:#406b59; }
+.balance { margin:0 0 10px; font-size:14px; font-weight:600; color:#b1e0d8; }
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.team { --faction:#81ded5; --edge:#416b6c; --shade:#204047; border:1px solid var(--edge); border-radius:2px; overflow:hidden; background:#0e1a23; }
+.team.b { --faction:#f0aab6; --edge:#72515e; --shade:#402d3b; }
+.team h3 { display:flex; align-items:center; gap:8px; padding:10px 12px; background:linear-gradient(105deg,var(--shade),#19252f); color:var(--faction); border-top:2px solid var(--faction); font:700 19px/1.4 var(--serif); }
+.team h3::before { content:""; width:8px; height:11px; background:var(--faction); clip-path:polygon(50% 0,100% 42%,50% 100%,0 42%); }
+.team h3 small { font:normal 13px/1.4 system-ui,sans-serif; margin-left:auto; }
+.team ul { list-style:none; margin:0; padding:1px 12px 4px; }
+.team li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 4px; align-items:baseline; padding:9px 0; border-bottom:1px solid #2a3743; }
+.team li:last-child { border-bottom:0; }
+.team li span:first-child { font-weight:650; color:#ecf0ed; overflow-wrap:anywhere; }
+.team li .tag { white-space:nowrap; }
+.team li .style-note { grid-column:1/-1; }
+.wait-box { display:flex; align-items:baseline; gap:12px; margin:13px 0 0; padding:10px 12px; border-left:2px solid #93805f; background:#19252b; }
+.wait-box h3 { flex:none; font-size:14px; color:#e0c699; }
+.wait-box p { color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+.empty { border:1px dashed #52616a; padding:24px 14px; border-radius:2px; background:radial-gradient(ellipse at top,#1f3440,#101d27 80%); text-align:center; }
+.empty::before { content:""; display:block; margin:0 auto 12px; width:14px; height:14px; background:#29434b; border:1px solid #cfb780; outline:1px solid #5d655e; outline-offset:3px; transform:rotate(45deg); }
+.empty h3 { color:#e4ded0; font-family:var(--serif); }
+.empty p { font-size:14px; color:var(--muted); margin-top:4px; }
+.actions { justify-content:flex-start; flex-wrap:wrap; margin-top:15px; gap:7px 12px; }
+.primary { min-height:43px; padding:9px 19px; border-color:#f0d598; background:linear-gradient(160deg,#ebd29b,#c3a468); color:#201e18; font-weight:750; }
+.primary:not(:disabled):hover { color:#171812; background:#f3dca8; }
+.actions .hint { flex-basis:100%; }
+.next-note,.storage-note { font-size:13px; color:#e4bb8b; padding-top:8px; }
+.history { margin-top:14px; }
+.history summary { color:var(--ivory); font:700 16px/1.5 var(--serif); }
+.history ol { list-style:none; margin:10px 0; padding:0; max-height:360px; overflow:auto; }
+.history li { border-top:1px solid #39454f; padding:8px 0; font-size:13px; }
+.history li strong,.history li span { display:block; }
+.history li span { color:var(--muted); }
+.share-view { max-width:820px; margin:auto; }
+.share-view h2 { margin-bottom:12px; }
+.copy-field { width:100%; background:#111d28; color:var(--ivory); border:1px solid #657079; font:inherit; margin:8px 0 0; }
+.shared .layout,[hidden] { display:none!important; }
+footer { font-size:12px; color:var(--muted); margin-top:17px; }
+a { color:var(--gold); text-underline-offset:3px; }
+@media(max-width:780px) {
+  main { padding:12px 12px 28px; }
+  header { min-height:153px; padding:20px; margin-bottom:12px; }
+  .layout { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .panel { padding:16px; }
+  .people { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:42vh; }
+  h2 { font-size:20px; }
+  .modes { margin-top:12px; }
+  .round { margin-top:16px; padding-top:14px; }
+}
+@media(max-width:490px) {
+  main { padding:8px 8px 25px; }
+  header { min-height:136px; padding:16px; background-position:center,69% 50%; background-image:linear-gradient(90deg,#07111ac9,#091720aa 48%,#09141a30),var(--arena-art); }
+  header h1 { font-size:clamp(26px,8.25vw,37px); letter-spacing:.02em; margin:6px 0; }
+  header time { font-size:11px; }
+  header p { font-size:13px; }
+  .panel { padding:13px; }
+  .people { gap:5px; padding-right:2px; }
+  .pick { gap:6px; padding:7px 6px; }
+  .name { font-size:14px; }
+  .who .tag { margin-left:3px; }
+  .tag,.games { font-size:11px; }
+  .team li { grid-template-columns:1fr; }
+  .team li .tag { grid-column:1; }
+  .team h3,.team ul { padding-left:8px; padding-right:8px; }
+  .cards,.modes { gap:6px; }
+  .wait-box { display:block; }
+  .round-heading { align-items:baseline; }
+  .primary { padding:9px 14px; }
+}
+@media(max-width:360px) {
+  .people { grid-template-columns:1fr; }
+}
+
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>自定义大乱斗分队</h1><p>按今天的到场名单分队，逐局轮换。</p></div><time id="date"></time></header>
+<section id="shared-round" class="panel share-view" hidden></section><div class="layout">
+<section class="panel" aria-labelledby="attendance-title">
+<div class="line"><h2 id="attendance-title">到场玩家</h2><div class="inline-buttons"><button type="button" id="all" class="link-btn">全选</button><button type="button" id="clear" class="link-btn">清空勾选</button></div></div>
+<p class="att-tools count" id="attendance-count"></p><details class="roster-shell" open><summary>勾选玩家 · 查看打法</summary><div id="roster" class="people"></div></details>
+<p id="pair-note" class="pair-note hint"></p>
+</section>
+<div>
+<section class="panel" aria-labelledby="mode-title"><h2 id="mode-title">选择玩法</h2>
+<div id="modes" class="modes" role="group" aria-labelledby="mode-title"></div>
+<p id="mode-note" class="hint"></p>
+<div class="round"><div class="round-heading"><h2 id="round-title" aria-live="polite"></h2><span id="state" class="state"></span></div>
+<div id="empty" class="empty"><h3 id="empty-title"></h3><p id="empty-note"></p></div>
+<div id="result"><p id="balance" class="balance" aria-live="polite"></p><div class="cards">
+<section class="team"><h3>A 队 <small id="a-count"></small></h3><ul id="a"></ul></section>
+<section class="team b"><h3>B 队 <small id="b-count"></small></h3><ul id="b"></ul></section>
+</div><div class="wait-box"><h3 id="rest-title"></h3><p id="rest"></p></div></div>
+<p id="pending" class="next-note" hidden></p>
+<div class="actions"><button type="button" id="start" class="primary">锁定本局 · 开始</button><button type="button" id="finish" class="primary" hidden>本局结束 · 自动轮换</button><button type="button" id="cancel" class="link-btn" hidden>取消开局</button><button type="button" id="share" class="link-btn" hidden>复制本局链接</button><p id="action-note" class="hint"></p></div>
+</div></section>
+<details class="panel history"><summary id="history-title">今日已完成对局</summary><ol id="history"></ol><button type="button" id="undo" class="link-btn" hidden>撤回上一局结算</button></details>
+</div></div>
+<textarea id="copy-field" class="copy-field" aria-label="可复制的分享内容" readonly hidden></textarea><div id="alert" role="status" class="storage-note"></div>
+<footer>分队依据为 65 场自定义战绩。3打5 的历史样本为 5 场。当天轮换进度保存在操作设备上。</footer>
+</main>
+<script id="model" type="application/json">{"names":["Pierre#63576","恨如逝水#45727","FTJZ#89459","weixiao#82278","世界蛮黑的#13948","传说丶褪色#81702","啦就是我#67048","委屈的神#73467","成为你丶爸之后#13747","我是一支水笔#20672","无忧的蔷薇#73728","無间地獄#83574","终不似少年游#35088","阿拉斯加海湾的魚#42363","黄埔中正哥#55366"],"fit":[0.13012,0.36823,-0.11985,0.30435,0.46951,-0.02673,-0.07178,-0.2527,-0.10453,0.00958,-0.46717,-0.12748,-0.08595,0.54265,-0.30514,0.36835],"stability":[0.07775,0.36023,-0.06968,0.25877,0.44927,0.00329,-0.11587,-0.27118,-0.10077,-0.01928,-0.46251,-0.08111,-0.13612,0.58364,-0.27263,0.29843],"trials":[[-0.11451,0.43307,-0.17733,-0.04504,0.66142,0.09448,-0.04958,-0.26633,-0.02586,0.01811,-0.50745,-0.02586,-0.13481,0.5033,-0.13946,0.26898],[0.12898,0.4344,-0.15553,0.27035,-0.01108,0.0546,-0.0967,-0.24436,-0.08641,0.10597,-0.41754,-0.12205,0.14233,0.65816,-0.38809,0.38222],[0.11546,0.05286,-0.03275,0.44459,0.45313,0.17019,-0.36978,-0.38239,-0.21508,-0.02785,-0.3878,-0.06544,0.0622,0.68118,-0.51078,-0.01961],[0.03469,0.38328,0.04265,0.26495,0.45242,-0.17021,-0.13853,-0.21383,-0.08481,-0.00739,-0.54722,-0.02832,-0.14859,0.61411,-0.24234,0.37955],[0.66625,0.29594,-0.00424,0.46029,-0.00424,-0.1197,-0.13022,-0.49055,-0.15861,-0.00031,-0.55097,-0.08981,-0.16291,0.96226,-0.38011,0.35172],[-0.31433,0.52023,-0.02893,0.16025,0.79694,0.06108,-0.04993,-0.28682,-0.11111,-0.02893,-0.30569,-0.11851,-0.41781,0.39003,0.041,0.43048],[0.21487,0.33919,0.15621,0.13819,0.62894,-0.03563,-0.12987,-0.45225,-0.04599,-0.01455,-0.63982,-0.06449,-0.17918,0.7406,-0.59886,0.09181],[0.10265,0.67417,-0.03206,0.29153,0.44918,-0.18402,-0.22709,-0.38824,-0.13918,-0.04004,-0.73663,-0.03206,-0.17032,0.81332,-0.20582,0.3157],[0.20008,0.46967,0.02107,0.34005,0.46128,-0.10973,-0.0796,-0.33625,-0.11865,-0.03874,-0.48129,-0.11315,-0.12624,0.52956,-0.33323,0.3418],[0.10276,0.23212,-0.25987,0.17469,0.88981,0.14118,0.0402,-0.27353,-0.11915,-0.03108,-0.52703,-0.18272,-0.30197,0.4936,-0.29004,0.12457],[-0.05375,0.11908,0.02532,0.35915,0.7212,-0.04543,-0.49432,-0.32122,-0.19246,-0.04292,-0.41665,-0.04292,-0.00416,0.90269,-0.30826,0.32851],[0.06495,0.56445,0.01552,0.19482,0.68677,-0.21447,-0.09553,-0.21654,-0.04412,-0.08558,-0.60791,-0.04412,-0.29231,0.61421,-0.22269,0.57142],[-0.03933,0.37555,-0.03554,0.33328,1.09375,-0.08746,-0.10261,-0.5001,-0.19008,-0.11783,-0.49338,-0.09085,-0.49473,0.5007,-0.05711,0.11312]]}</script>
+<script>
+"use strict";
+const model = JSON.parse(document.getElementById("model").textContent);
+const modes = {"4打4":[4,4],"4打5":[4,5],"3打4":[3,4],"3打5":[3,5]};
+const profiles={"13747": "目前只录到一局，13杀30助攻，参与队友击杀的次数比自己拿人头多。", "13948": "录到的4场全是以四打五，其中一场拿了44杀，人数吃亏时也能撑起火力。", "20672": "6场里打出过23杀31助攻，也有9杀39助攻的胜局，收人头和帮队友都能接。", "35088": "能换着角色赢，一场0杀35助攻配合队友，换到3打3又以33杀拿下MVP。", "42363": "常是队里的主要击杀点，65场拿了19次MVP，4打5还赢过一局59杀。", "45727": "少人局照样敢扛主输出，一场4打5轰出57杀和19.68万英雄伤害。", "55366": "习惯跟队友一起集火，和魚赢下4打5那场拿了58助攻，还打出8.64万英雄伤害。", "63576": "擅长给队友接上击杀，赢下的一场4打5里只死4次，拿了69次助攻。", "67048": "杀得多时也能和队友打配合，五人方输掉的一局仍拿了25杀40助攻。", "73467": "能随阵容换打法，有一场是5杀52助攻，另一场自己打出11.55万英雄伤害。", "73728": "团战贡献常落在助攻上，四人方输的一局仍有51助攻、8.90万英雄伤害。", "81702": "既能收人头也能帮队友收尾，打过29杀24助攻，也打过9杀42助攻。", "82278": "长局能持续磨血，53分钟的3打3打出36.01万英雄伤害，拿到败方最佳。", "83574": "4场里两次拿到败方最佳，逆风的一局仍打出全队最高的7.85万英雄伤害。", "89459": "赢局时往往是主攻手，10场里的3场胜局，MVP全是他的。"};
+const players = model.names.map((id,index) => {
+  const [name,tag] = id.split("#");
+  return {id,name,tag,index,style:profiles[tag],bit:1<<index};
+});
+const pair = players[0].bit | players[1].bit;
+const allPlayers = (1<<players.length)-1;
+const count = new Uint8Array(allPlayers+1);
+const modelRuns = [model.fit,model.stability,...model.trials];
+const power = modelRuns.map(() => new Float64Array(allPlayers+1));
+for (let mask=1; mask<=allPlayers; mask++) {
+  const bit = mask & -mask;
+  const p = 31-Math.clz32(bit);
+  count[mask] = 1+count[mask^bit];
+  for (let r=0;r<modelRuns.length;r++) power[r][mask]=power[r][mask^bit]+modelRuns[r][p];
+}
+const members = mask => players.filter(p => mask & p.bit);
+function eligible(present) {
+  return (present & pair) === pair ? present : present & ~pair;
+}
+function combinations(items, needed, visit, index=0, mask=0) {
+  if (!needed) { visit(mask); return; }
+  for (let j=index; j<=items.length-needed; j++)
+    combinations(items,needed-1,visit,j+1,mask|items[j].bit);
+}
+function rotationStats(rounds) {
+  const stats = players.map(() => ({played:0,credit:0,waiting:0}));
+  for (const round of rounds) {
+    const active=round.a|round.b, allowed=eligible(round.present);
+    const fixed=(allowed&pair)===pair ? pair : 0;
+    const rotatable=allowed&~fixed;
+    const share=count[rotatable] ? count[active&rotatable]/count[rotatable] : 0;
+    for (const p of players) {
+      const stat=stats[p.index];
+      if (active&p.bit) stat.played++;
+      if (!(rotatable&p.bit)) {stat.waiting=0;continue;}
+      stat.credit += share;
+      if (active&p.bit) {stat.credit--;stat.waiting=0;}
+      else stat.waiting++;
+    }
+  }
+  return stats;
+}
+function repeatScore(rounds) {
+  const recent=rounds.slice(-4).reverse();
+  const paired=players.map(()=>new Float32Array(players.length));
+  recent.forEach((round,age)=>{
+    for(const side of [round.a,round.b]){
+      const lineup=members(side);
+      for(let i=0;i<lineup.length;i++) for(let j=i+1;j<lineup.length;j++)
+        paired[lineup[i].index][lineup[j].index]+=0.60**age;
+    }
+  });
+  const cache=new Map();
+  return function(mask){
+    if(cache.has(mask)) return cache.get(mask);
+    const lineup=members(mask);
+    let sum=0, n=0;
+    for(let i=0;i<lineup.length;i++) for(let j=i+1;j<lineup.length;j++){
+      if((lineup[i].bit|lineup[j].bit)===pair)continue;
+      sum+=paired[lineup[i].index][lineup[j].index]; n++;
+    }
+    const avg=n?sum/n:0;cache.set(mask,avg);return avg;
+  };
+}
+function predict(a,b) {
+  const numberGap=count[a]-count[b];
+  const gap=r=>power[r][a]-power[r][b]+numberGap*modelRuns[r][players.length];
+  const fit=gap(0), average=gap(1);
+  let variation=0;
+  for(let r=2;r<modelRuns.length;r++) variation+=(gap(r)-average)**2;
+  return {edge:0.6*fit+0.4*average, gap:0.6*Math.abs(fit)+0.4*Math.abs(average), spread:Math.sqrt(variation/(modelRuns.length-2))};
+}
+function arrange(present, mode, rounds, stats) {
+  const available=eligible(present);
+  const [aSize,bSize]=modes[mode], slots=aSize+bSize;
+  if(count[available]<slots) return null;
+  const fixed=(available&pair)===pair ? pair : 0;
+  const rotated=members(available&~fixed), openings=slots-count[fixed];
+  const waitLimit=Math.max(1,Math.ceil(rotated.length/openings)-1);
+  // Give first claim to players who have already waited their normal turn.
+  const priority=p=>{
+    const s=stats[p.index];
+    return (s.waiting>=waitLimit?3:0)+s.credit+0.08*Math.min(s.waiting,waitLimit);
+  };
+  const ranked=[...rotated].sort((p,q)=>priority(q)-priority(p)||p.index-q.index);
+  const cutoff=priority(ranked[openings-1]), band=0.30;
+  const required=ranked.filter(p=>priority(p)>cutoff+band);
+  const choices=ranked.filter(p=>priority(p)<=cutoff+band && priority(p)>=cutoff-band);
+  const forced=required.reduce((m,p)=>m|p.bit,fixed);
+  const ideal=ranked.slice(0,openings).reduce((v,p)=>v+priority(p),0);
+  const repeats=repeatScore(rounds), last=rounds.at(-1);
+  let best=null,bestCost=Infinity;
+  combinations(choices,openings-required.length,restOfPool=>{
+    const pool=forced|restOfPool, flexible=members(pool&~fixed);
+    const remainingDebt=Math.max(0,ideal-flexible.reduce((v,p)=>v+priority(p),0));
+    function consider(a,b) {
+      // In an evenly sized match with no locked duo, swapping colors is the same partition.
+      if(!fixed && aSize===bSize && a>b) return;
+      const metric=predict(a,b);
+      const lastLineup=last&&((a===last.a&&b===last.b)||(a===last.b&&b===last.a));
+      const balance=metric.gap+0.13*metric.spread;
+      const tieBreak=0.13*remainingDebt+0.038*(repeats(a)+repeats(b))+(lastLineup?0.12:0);
+      const cost=balance+tieBreak;
+      if(cost<bestCost){bestCost=cost;best={mode,present,a,b};}
+    }
+    if(fixed){
+      combinations(flexible,aSize-count[fixed],others=>{const a=fixed|others;consider(a,pool^a);});
+      // In asymmetric games try the duo on either side. A close fit wins over a fixed side choice.
+      if(aSize!==bSize)
+        combinations(flexible,bSize-count[fixed],others=>{const b=fixed|others;consider(pool^b,b);});
+    }else combinations(flexible,aSize,a=>consider(a,pool^a));
+  });
+  return best;
+}
+function balanceDescription(round){
+  const {edge,spread}=predict(round.a,round.b),magnitude=Math.abs(edge);
+  const label=magnitude<=0.23 ? "双方实力接近" : (edge>0?"A 队":"B 队")+(magnitude<=0.60?"略占优":"优势较明显");
+  const dataNote=round.mode==="3打5"?"3打5 历史样本 5 场":(spread>0.57?"历史样本波动较大":"按历史自定义战绩估算");
+  return label+" · "+dataNote;
+}
+const prefix="wegame-attendance-v2", latestKey=prefix+"-date";
+const memory=new Map();
+let canSave=true;
+function localDate(){
+  const d=new Date(),pad=v=>String(v).padStart(2,"0");
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+}
+function getStored(key){
+  if(canSave)try{return localStorage.getItem(key);}catch{canSave=false;}
+  return memory.get(key)||null;
+}
+function setStored(key,value){
+  memory.set(key,value);
+  if(canSave)try{localStorage.setItem(key,value);}catch{canSave=false;}
+}
+function validMask(m){return Number.isInteger(m)&&m>=0&&m<=allPlayers;}
+function validRound(r){
+  if(!r||typeof r.id!=="string"||!Object.hasOwn(modes,r.mode)||![r.present,r.a,r.b].every(validMask))return false;
+  const [a,b]=modes[r.mode],active=r.a|r.b,allowed=eligible(r.present);
+  if(count[r.a]!==a||count[r.b]!==b||(r.a&r.b)||(active&~allowed))return false;
+  return (r.present&pair)!==pair || (r.a&pair)===pair || (r.b&pair)===pair;
+}
+function loadDate(date){
+  try{
+    const s=JSON.parse(getStored(prefix+"-"+date));
+    if(s&&s.date===date&&validMask(s.present)&&Object.hasOwn(modes,s.mode)&&Array.isArray(s.rounds)&&s.rounds.every(validRound)&&(!s.active||validRound(s.active)))return s;
+  }catch{}
+  return {date,present:0,mode:"4打4",rounds:[],active:null};
+}
+function currentState(){
+  const today=localDate(), previous=getStored(latestKey);
+  if(previous && previous<today){
+    const ongoing=loadDate(previous);if(ongoing.active)return ongoing;
+  }
+  return loadDate(today);
+}
+const byId=id=>document.getElementById(id);
+function element(tag,text,className){
+  const node=document.createElement(tag);if(text!==undefined)node.textContent=text;
+  if(className)node.className=className;return node;
+}
+function listNames(mask){return members(mask).map(p=>p.name).join("、");}
+let state=currentState(),preview=null,stats=null;
+function update(mutate){
+  const apply=()=>{
+    const fresh=currentState();
+    if(mutate(fresh)!==false){
+      setStored(prefix+"-"+fresh.date,JSON.stringify(fresh));setStored(latestKey,fresh.date);
+    }
+    state=currentState();render();
+  };
+  if(navigator.locks?.request) {
+    navigator.locks.request(prefix+"-write",apply).catch(()=>{
+      byId("alert").textContent="本次操作未保存，请刷新页面后重试。";
+    });
+  }else apply();
+}
+const checkboxes=players.map(p=>{
+  const label=element("label",undefined,"pick"),input=element("input");
+  input.type="checkbox";input.value=p.id;input.setAttribute("aria-label",p.id);
+  input.addEventListener("change",()=>{
+    const checked=input.checked;
+    update(s=>{s.present=checked?s.present|p.bit:s.present&~p.bit;});
+  });
+  const who=element("span",undefined,"who"),games=element("span","","games");
+  who.append(element("span",p.name,"name"),element("span","#"+p.tag,"tag"),games,element("span",p.style,"style-note"));
+  label.append(input,who);byId("roster").append(label);return {label,input,games};
+});
+const modeButtons=Object.keys(modes).map(mode=>{
+  const b=element("button",mode);b.type="button";b.addEventListener("click",()=>update(s=>{s.mode=mode;}));
+  byId("modes").append(b);return [mode,b];
+});
+function renderTeam(id,mask){
+  const list=byId(id);
+  list.replaceChildren(...members(mask).map(p=>{
+    const li=element("li");li.append(element("span",p.name),element("span","#"+p.tag,"tag"),element("small",p.style,"style-note"));return li;
+  }));
+  byId(id+"-count").textContent=count[mask]+" 人";
+}
+function renderHistory(){
+  byId("history-title").textContent="今日已完成对局 · "+state.rounds.length+" 场";
+  const entries=state.rounds.map((r,i)=>{
+    const li=element("li");
+    li.append(element("strong","第 "+(i+1)+" 局 · "+r.mode),element("span","A 队　"+listNames(r.a)),element("span","B 队　"+listNames(r.b)));
+    return li;
+  }).reverse();
+  byId("history").replaceChildren(...entries);
+  byId("undo").hidden=!state.rounds.length||!!state.active;
+}
+function render(){
+  const present=state.present,available=eligible(present),slots=modes[state.mode][0]+modes[state.mode][1];
+  stats=rotationStats(state.rounds);
+  preview=state.active||arrange(present,state.mode,state.rounds,stats);
+  byId("date").dateTime=state.date;byId("date").textContent=state.date.replaceAll("-",".");
+  byId("attendance-count").textContent="已勾选 "+count[present]+" / "+players.length+" 人"+(available!==present?" · 可上场 "+count[available]+" 人":"");
+  players.forEach(p=>{
+    const {input,label,games}=checkboxes[p.index];
+    input.checked=!!(present&p.bit);label.classList.toggle("on",input.checked);
+    games.textContent=state.rounds.length?"已打 "+stats[p.index].played:"";
+  });
+  if(available!==present){
+    const arrived=members(present&pair)[0],missing=members(pair&~present)[0];
+    byId("pair-note").textContent=arrived.name+" 等待 "+missing.name+" 到场；其余人可先分队。";
+  }else byId("pair-note").textContent="Pierre 和恨如逝水都到场时，每局一起上场。";
+  byId("mode-title").textContent=state.active?"下一局玩法":"选择玩法";
+  for(const [mode,button] of modeButtons)button.setAttribute("aria-pressed",String(mode===state.mode));
+  byId("mode-note").textContent="需要 "+slots+" 人 · "+(count[available]>=slots?"可开局":"还缺 "+(slots-count[available])+" 名可上场玩家");
+  const n=state.rounds.length+1;
+  byId("round-title").textContent="第 "+n+" 局 · "+(preview?.mode||state.mode);
+  byId("state").textContent=state.active?"进行中":(preview?"待开局":"等待到场");
+  byId("state").classList.toggle("live",!!state.active);
+  byId("empty").hidden=!!preview;byId("result").hidden=!preview;
+  if(preview){
+    renderTeam("a",preview.a);renderTeam("b",preview.b);
+    const rest=preview.present&~(preview.a|preview.b),pairWait=rest&pair,normal=rest&~pairWait;
+    byId("rest-title").textContent="候场 "+count[rest]+" 人";
+    const restNames=[normal?listNames(normal):"",pairWait?listNames(pairWait)+"（等搭档）":""].filter(Boolean).join("、");
+    byId("rest").textContent=restNames||"到场玩家全部上场";
+    byId("balance").textContent=balanceDescription(preview);
+  }else{
+    byId("empty-title").textContent=!present?"先勾选今天到场的玩家":"还缺 "+(slots-count[available])+" 名可上场玩家";
+    byId("empty-note").textContent=!present?"人数够了，双方名单会自动出现。":"可以继续勾选到场玩家，或选择需要人数更少的玩法。";
+  }
+  const nextChanged=state.active&&(state.active.present!==state.present||state.active.mode!==state.mode);
+  byId("pending").hidden=!nextChanged;
+  if(nextChanged)byId("pending").textContent="下局设置已保存，到场 "+count[present]+" 人，"+state.mode+"。本局双方名单已锁定。";
+  byId("start").hidden=!!state.active;byId("start").disabled=!preview;
+  byId("share").hidden=!state.active;byId("share").textContent=location.protocol==="file:"?"复制本局名单":"复制本局链接";byId("copy-field").hidden=true;byId("finish").hidden=!state.active;byId("cancel").hidden=!state.active;
+  byId("action-note").textContent=state.active?"打完再结算。中途更改到场名单，会在下一局生效。":"只有已结束的对局才计入出场次数和候场轮换。";
+  renderHistory();
+  byId("alert").textContent=canSave?"":"此浏览器无法保存本地进度。保持页面打开，仍可继续轮换。";
+}
+byId("all").onclick=()=>update(s=>{s.present=allPlayers;});
+byId("clear").onclick=()=>update(s=>{s.present=0;});
+byId("start").onclick=()=>{
+  if(!preview||state.active)return;
+  const selected={...preview}, date=state.date, completed=state.rounds.length;
+  update(s=>{
+    if(s.active||s.date!==date||s.rounds.length!==completed||s.present!==selected.present||s.mode!==selected.mode)return false;
+    s.active={...selected,id:crypto.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)};
+  });
+};
+byId("finish").onclick=()=>{
+  const id=state.active?.id;
+  update(s=>{if(!id||s.active?.id!==id)return false;s.rounds.push(s.active);s.active=null;});
+};
+byId("cancel").onclick=()=>{
+  const id=state.active?.id;
+  update(s=>{if(!id||s.active?.id!==id)return false;s.active=null;});
+};
+byId("undo").onclick=()=>{
+  const id=state.rounds.at(-1)?.id;
+  update(s=>{if(s.active||!id||s.rounds.at(-1)?.id!==id)return false;s.active=s.rounds.pop();});
+};
+function synchronize(){state=currentState();render();}
+function shareAddress(round,date,number){
+  const url=new URL(location.href);url.search="";url.hash="";
+  url.searchParams.set("lineup",[date,number,Object.keys(modes).indexOf(round.mode),round.present,round.a,round.b].join("."));
+  return url.href;
+}
+function parseShared(value){
+  const fields=value.split(".");
+  if(fields.length!==6||!/^\d{4}-\d{2}-\d{2}$/.test(fields[0])||!fields.slice(1).every(f=>/^\d+$/.test(f)))return null;
+  const [number,modeIndex,present,a,b]=fields.slice(1).map(Number);
+  if(!Number.isSafeInteger(number)||number<1||number>9999)return null;
+  const round={id:"shared",mode:Object.keys(modes)[modeIndex],present,a,b};
+  return validRound(round)?{round,date:fields[0],number}:null;
+}
+byId("share").onclick=async()=>{
+  if(!state.active)return;
+  const r=state.active,bench=r.present&~(r.a|r.b),online=location.protocol!=="file:";
+  const value=online?shareAddress(r,state.date,state.rounds.length+1):[r.mode,"A 队　"+listNames(r.a),"B 队　"+listNames(r.b),"候场　"+(listNames(bench)||"无")].join("\n");
+  try{
+    await navigator.clipboard.writeText(value);
+    byId("alert").textContent=online?"已复制本局链接，可以粘贴到微信群。":"已复制本局名单。";
+  }catch{
+    const field=byId("copy-field");field.value=value;field.hidden=false;field.focus();field.select();
+    byId("alert").textContent=online?"长按上方链接复制，再粘贴到微信群。":"长按上方名单复制。";
+  }
+};
+function showShared(value){
+  const info=parseShared(value),panel=byId("shared-round");
+  document.body.classList.add("shared");panel.hidden=false;panel.replaceChildren();
+  const home=new URL(location.href);home.search="";home.hash="";
+  const link=element("a","打开分队器");link.href=home.href;
+  if(!info){panel.append(element("h2","名单链接不完整"),element("p","请房主重新复制本局链接。"),link);return;}
+  const {round,date,number}=info;
+  document.querySelector("header p").textContent="房主分享的本局名单";
+  byId("date").dateTime=date;byId("date").textContent=date.replaceAll("-",".");
+  panel.append(element("h2","第 "+number+" 局 · "+round.mode),element("p",balanceDescription(round),"balance"));
+  const cards=element("div",undefined,"cards");
+  for(const [label,mask,css] of [["A 队",round.a,"team"],["B 队",round.b,"team b"]]){
+    const box=element("section",undefined,css),head=element("h3",label),ul=element("ul");
+    head.append(element("small",count[mask]+" 人"));
+    for(const p of members(mask)){const li=element("li");li.append(element("span",p.name),element("span","#"+p.tag,"tag"),element("small",p.style,"style-note"));ul.append(li);}
+    box.append(head,ul);cards.append(box);
+  }
+  const rest=element("div",undefined,"wait-box"),mask=round.present&~(round.a|round.b);
+  rest.append(element("h3","候场 "+count[mask]+" 人"),element("p",listNames(mask)||"到场玩家全部上场"));
+  panel.append(cards,rest,link);
+}
+const sharedValue=new URL(location.href).searchParams.get("lineup");
+if(sharedValue!==null){showShared(sharedValue);}else{
+
+window.addEventListener("storage",event=>{if(!event.key||event.key.startsWith(prefix))synchronize();});
+window.addEventListener("focus",synchronize);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)synchronize();});
+render();
+}
+</script>
+</body></html>
