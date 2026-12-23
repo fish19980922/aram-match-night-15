@@ -12,7 +12,7 @@
     return item;
   };
   function lobbyInfo() {
-    return {title:"大乱斗开团邀请", caption:"分队、轮换、实力榜和队友留言", cta:"进入分队大厅", target:lobby, rows:[], kind:"lobby"};
+    return {title:"大乱斗开团邀请", caption:"分队、轮换、实力榜和队友留言", cta:"进入分队大厅", target:releaseUrl(lobby), rows:[], kind:"lobby"};
   }
   function roundInfo(value) {
     const game = typeof parseShared === "function" && parseShared(value || "");
@@ -22,7 +22,7 @@
     const rows = [["A 队",r.a,"#8bded4"],["B 队",r.b,"#eca6b5"],["候场",r.present & ~(r.a|r.b),"#ccb889"]].map(([label,mask,color])=>({
       label, names:members(mask).map(p=>p.name), color
     }));
-    return {title:"第 "+game.number+" 局 · "+r.mode,caption:game.date+"　已锁定阵容",cta:"查看本局名单",target:target.href,rows,kind:"round"};
+    return {title:"第 "+game.number+" 局 · "+r.mode,caption:game.date+"　已锁定阵容",cta:"查看本局名单",target:releaseUrl(target),rows,kind:"round"};
   }
   function context(isLockedRound) {
     const url = new URL(location.href);
@@ -33,12 +33,12 @@
     }
     if (url.searchParams.has("lineup")) return roundInfo(url.searchParams.get("lineup")) || lobbyInfo();
     const name = url.pathname.split("/").pop();
-    if (name==="custom.html") return {title:"自定义实力榜",caption:"用群内自定义战绩，看大家的实战表现。",cta:"打开自定义榜",target:lobby+"custom.html",rows:[],kind:"board"};
+    if (name==="custom.html") return {title:"自定义实力榜",caption:"用群内自定义战绩，看大家的实战表现。",cta:"打开自定义榜",target:releaseUrl(lobby+"custom.html"),rows:[],kind:"board"};
     if (name==="players.html") {
       const tag = url.searchParams.get("player");
       const p = window.rankData?.players.find(p=>p.tag===tag);
-      if(p) return {title:p.name,caption:"选手档案 · #"+p.tag,cta:"看介绍，给队友留言",target:lobby+"players.html?player="+p.tag,rows:[],kind:"player"};
-      return {title:"三平台实力榜",caption:"看三家平台的估分，点名字认识队友。",cta:"查看选手实力榜",target:lobby+"players.html",rows:[],kind:"board"};
+      if(p) return {title:p.name,caption:"选手档案 · #"+p.tag,cta:"看介绍，给队友留言",target:releaseUrl(lobby+"players.html?player="+p.tag),rows:[],kind:"player"};
+      return {title:"三平台实力榜",caption:"看三家平台的估分，点名字认识队友。",cta:"查看选手实力榜",target:releaseUrl(lobby+"players.html"),rows:[],kind:"board"};
     }
     return lobbyInfo();
   }
@@ -151,7 +151,7 @@
     if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal();}else dialog.setAttribute("open","");
     close.focus();
     try{
-      const poster=info.kind==="lobby"?new URL("group-invite.jpg",location.href).href:await makePoster(info);
+      const poster=info.kind==="lobby"?releaseUrl("group-invite.jpg"):await makePoster(info);
       if(key!==generation)return;
       image.alt=brand+" · "+info.title+"，长按识别二维码"+info.cta;
       image.src=poster;

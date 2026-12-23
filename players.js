@@ -16,7 +16,7 @@ function showRanking(){
   byId("coverage").textContent=verified+" 人已有估分 · 共 "+players.length+" 人";
   const list=byId("rank-list");
   for(const p of players){
-    const card=element("a",undefined,"rank-card");card.href="players.html?player="+p.tag;
+    const card=element("a",undefined,"rank-card");card.href=releaseUrl("players.html?player="+p.tag);
     const where=element("span",p.rank===null?"—":String(p.rank),"place");
     const body=element("div"),name=element("strong",p.name);
     name.prepend(summonerAvatar(p.name,p.tag));

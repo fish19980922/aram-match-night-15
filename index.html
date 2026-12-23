@@ -9,8 +9,8 @@
 <meta property="og:title" content="海克斯集团"><meta property="og:description" content="今天谁来打？勾选到场队友，分好阵容，一局结束自动轮换。">
 <meta property="og:image" content="https://fish19980922.github.io/aram-match-night-15/group-cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="海克斯集团 · 自定义大乱斗">
 <link rel="icon" type="image/jpeg" href="group-cover.jpg">
-<script src="player-media.js"></script><script defer src="qrcode.js"></script><script defer src="invite.js"></script>
-<meta name="theme-color" content="#101e28"><link rel="preload" as="image" href="arena-banner.webp"><link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="players.css">
+<script src="player-media.js?v=20261223-3"></script><script defer src="qrcode.js"></script><script defer src="invite.js?v=20261223-3"></script>
+<meta name="theme-color" content="#101e28"><link rel="preload" as="image" href="arena-banner.webp"><link rel="stylesheet" href="lobby.css?v=20261223-3"><link rel="stylesheet" href="players.css?v=20261223-3">
 </head>
 <body>
 <main>
@@ -211,7 +211,7 @@ function element(tag,text,className){
   if(className)node.className=className;return node;
 }
 function playerLink(player,className="player-link") {
-  const link=element("a",player.name,className); link.href="players.html?player="+player.tag;
+  const link=element("a",player.name,className); link.href=releaseUrl("players.html?player="+player.tag);
   link.prepend(summonerAvatar(player.name,player.tag));
   link.title="查看 "+player.name+" 的介绍与留言"; return link;
 }
@@ -333,7 +333,7 @@ function synchronize(){state=currentState();render();}
 function shareAddress(round,date,number){
   const url=new URL(location.href);url.search="";url.hash="";
   url.searchParams.set("lineup",[date,number,Object.keys(modes).indexOf(round.mode),round.present,round.a,round.b].join("."));
-  return url.href;
+  return releaseUrl(url);
 }
 function parseShared(value){
   const fields=value.split(".");
@@ -359,7 +359,7 @@ function showShared(value){
   const info=parseShared(value),panel=byId("shared-round");
   document.body.classList.add("shared");panel.hidden=false;panel.replaceChildren();
   const home=new URL(location.href);home.search="";home.hash="";
-  const link=element("a","打开分队器");link.href=home.href;
+  const link=element("a","打开分队器");link.href=releaseUrl(home);
   if(!info){panel.append(element("h2","名单链接不完整"),element("p","请房主重新复制本局链接。"),link);return;}
   const {round,date,number}=info;
   document.title="海克斯集团｜第 "+number+" 局 · "+round.mode;
