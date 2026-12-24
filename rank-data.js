@@ -52,7 +52,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -114,7 +114,7 @@ window.rankData = {
           "matchedThrough": "2026-12-20 23:02",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": 2
         }
       ],
@@ -172,7 +172,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -234,7 +234,7 @@ window.rankData = {
           "matchedThrough": "2026-12-20 23:02",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": 4
         }
       ],
@@ -292,7 +292,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -354,7 +354,7 @@ window.rankData = {
           "matchedThrough": "2026-12-22 19:04",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": 1
         }
       ],
@@ -416,7 +416,7 @@ window.rankData = {
           "matchedThrough": "2026-12-21 00:49",
           "recentMatches": 19,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": 3
         }
       ],
@@ -474,7 +474,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -484,7 +484,7 @@ window.rankData = {
     {
       "name": "FTJZ",
       "tag": "89459",
-      "coverage": 1,
+      "coverage": 2,
       "comparisons": 14,
       "matches": 10,
       "wins": 3,
@@ -525,25 +525,23 @@ window.rankData = {
         },
         {
           "id": "FTJZ#89459",
-          "score": null,
+          "score": 784,
           "metric": "预估海斗分",
           "url": "https://hexdata.com.cn/matchmaking-position",
-          "status": "已见当日估分，待核对艾欧尼亚区服",
+          "status": "已核对当日平台战绩卡",
           "asOf": "2026-12-24",
-          "region": null,
-          "observedCard": {
-            "score": 784,
-            "queriedAt": "2026-12-24 10:01",
-            "matchedThrough": "2026-12-20 01:55",
-            "regionVerified": false
-          },
+          "region": "艾欧尼亚",
+          "tier": "青铜 I",
+          "stability": "较低",
+          "recentMatches": 30,
+          "matchedThrough": "2026-12-20 01:55",
           "source": "Hexdata",
-          "sourceCount": 5,
-          "sourceRank": null
+          "sourceCount": 6,
+          "sourceRank": 6
         }
       ],
       "rank": 9,
-      "provisional": true
+      "provisional": false
     },
     {
       "name": "委屈的神",
@@ -600,7 +598,7 @@ window.rankData = {
           "matchedThrough": "2026-12-21 22:36",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": 5
         }
       ],
@@ -658,7 +656,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -716,7 +714,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -774,7 +772,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -832,7 +830,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
@@ -890,7 +888,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 5,
+          "sourceCount": 6,
           "sourceRank": null
         }
       ],
