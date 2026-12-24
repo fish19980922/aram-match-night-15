@@ -4,7 +4,7 @@ window.rankData = {
     {
       "name": "世界蛮黑的",
       "tag": "13948",
-      "coverage": 2,
+      "coverage": 3,
       "comparisons": 14,
       "matches": 4,
       "wins": 2,
@@ -45,15 +45,19 @@ window.rankData = {
         },
         {
           "id": "世界蛮黑的#13948",
-          "score": null,
+          "score": 2654,
           "metric": "预估海斗分",
           "url": "https://hexdata.com.cn/matchmaking-position",
-          "status": "当日查分额度已用完，待核对",
-          "asOf": "2026-12-23",
-          "region": null,
+          "status": "已核对当日平台战绩卡",
+          "asOf": "2026-12-24",
+          "region": "艾欧尼亚",
+          "tier": "钻石 II",
+          "stability": "高",
+          "recentMatches": 30,
+          "matchedThrough": "2026-12-23 20:47",
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": null
+          "sourceCount": 9,
+          "sourceRank": 1
         }
       ],
       "rank": 1,
@@ -114,8 +118,8 @@ window.rankData = {
           "matchedThrough": "2026-12-20 23:02",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": 2
+          "sourceCount": 9,
+          "sourceRank": 4
         }
       ],
       "rank": 2,
@@ -124,7 +128,7 @@ window.rankData = {
     {
       "name": "weixiao",
       "tag": "82278",
-      "coverage": 2,
+      "coverage": 3,
       "comparisons": 14,
       "matches": 25,
       "wins": 14,
@@ -165,15 +169,19 @@ window.rankData = {
         },
         {
           "id": "weixiao#82278",
-          "score": null,
+          "score": 1955,
           "metric": "预估海斗分",
           "url": "https://hexdata.com.cn/matchmaking-position",
-          "status": "当日查分额度已用完，待核对",
-          "asOf": "2026-12-23",
-          "region": null,
+          "status": "已核对当日平台战绩卡",
+          "asOf": "2026-12-24",
+          "region": "艾欧尼亚",
+          "tier": "铂金 I",
+          "stability": "高",
+          "recentMatches": 30,
+          "matchedThrough": "2026-12-22 16:09",
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": null
+          "sourceCount": 9,
+          "sourceRank": 3
         }
       ],
       "rank": 3,
@@ -234,70 +242,12 @@ window.rankData = {
           "matchedThrough": "2026-12-20 23:02",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": 4
+          "sourceCount": 9,
+          "sourceRank": 6
         }
       ],
       "rank": 4,
       "provisional": false
-    },
-    {
-      "name": "無间地獄",
-      "tag": "83574",
-      "coverage": 1,
-      "comparisons": 14,
-      "matches": 4,
-      "wins": 1,
-      "avg": 7.7,
-      "mvp": 0,
-      "svp": 2,
-      "style": "4场里两次拿到败方最佳，逆风的一局仍打出全队最高的7.85万英雄伤害。",
-      "scores": [
-        {
-          "id": "無间地獄#83574",
-          "score": 1886,
-          "metric": "推算隐藏分",
-          "uncertainty": 103,
-          "performance": 76,
-          "url": "https://aramkit.cn/zh-CN/rating?gameName=%E7%84%A1%E9%97%B4%E5%9C%B0%E7%8D%84&tagLine=83574",
-          "status": "近期推算",
-          "asOf": "2026-12-23",
-          "cutoff": null,
-          "region": "艾欧尼亚",
-          "source": "ARAMKit",
-          "sourceCount": 15,
-          "sourceRank": 5
-        },
-        {
-          "id": "無间地獄#83574",
-          "score": null,
-          "metric": "个人总分",
-          "url": "https://aramhex.com/rank/#%E7%84%A1%E9%97%B4%E5%9C%B0%E7%8D%84%2383574",
-          "status": "未查到该完整 ID；平台提示检查名称或近期无收录对局",
-          "asOf": "2026-12-19",
-          "checkedAt": "2026-12-23",
-          "region": null,
-          "games": null,
-          "regionTopPercent": null,
-          "source": "AramHex",
-          "sourceCount": 10,
-          "sourceRank": null
-        },
-        {
-          "id": "無间地獄#83574",
-          "score": null,
-          "metric": "预估海斗分",
-          "url": "https://hexdata.com.cn/matchmaking-position",
-          "status": "当日查分额度已用完，待核对",
-          "asOf": "2026-12-23",
-          "region": null,
-          "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": null
-        }
-      ],
-      "rank": 5,
-      "provisional": true
     },
     {
       "name": "阿拉斯加海湾的魚",
@@ -354,12 +304,70 @@ window.rankData = {
           "matchedThrough": "2026-12-22 19:04",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": 1
+          "sourceCount": 9,
+          "sourceRank": 2
         }
       ],
-      "rank": 6,
+      "rank": 5,
       "provisional": false
+    },
+    {
+      "name": "無间地獄",
+      "tag": "83574",
+      "coverage": 1,
+      "comparisons": 14,
+      "matches": 4,
+      "wins": 1,
+      "avg": 7.7,
+      "mvp": 0,
+      "svp": 2,
+      "style": "4场里两次拿到败方最佳，逆风的一局仍打出全队最高的7.85万英雄伤害。",
+      "scores": [
+        {
+          "id": "無间地獄#83574",
+          "score": 1886,
+          "metric": "推算隐藏分",
+          "uncertainty": 103,
+          "performance": 76,
+          "url": "https://aramkit.cn/zh-CN/rating?gameName=%E7%84%A1%E9%97%B4%E5%9C%B0%E7%8D%84&tagLine=83574",
+          "status": "近期推算",
+          "asOf": "2026-12-23",
+          "cutoff": null,
+          "region": "艾欧尼亚",
+          "source": "ARAMKit",
+          "sourceCount": 15,
+          "sourceRank": 5
+        },
+        {
+          "id": "無间地獄#83574",
+          "score": null,
+          "metric": "个人总分",
+          "url": "https://aramhex.com/rank/#%E7%84%A1%E9%97%B4%E5%9C%B0%E7%8D%84%2383574",
+          "status": "未查到该完整 ID；平台提示检查名称或近期无收录对局",
+          "asOf": "2026-12-19",
+          "checkedAt": "2026-12-23",
+          "region": null,
+          "games": null,
+          "regionTopPercent": null,
+          "source": "AramHex",
+          "sourceCount": 10,
+          "sourceRank": null
+        },
+        {
+          "id": "無间地獄#83574",
+          "score": null,
+          "metric": "预估海斗分",
+          "url": "https://hexdata.com.cn/matchmaking-position",
+          "status": "当日查分额度已用完，待核对",
+          "asOf": "2026-12-23",
+          "region": null,
+          "source": "Hexdata",
+          "sourceCount": 9,
+          "sourceRank": null
+        }
+      ],
+      "rank": 5,
+      "provisional": true
     },
     {
       "name": "传说丶褪色",
@@ -416,8 +424,8 @@ window.rankData = {
           "matchedThrough": "2026-12-21 00:49",
           "recentMatches": 19,
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": 3
+          "sourceCount": 9,
+          "sourceRank": 5
         }
       ],
       "rank": 7,
@@ -474,7 +482,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 6,
+          "sourceCount": 9,
           "sourceRank": null
         }
       ],
@@ -536,8 +544,8 @@ window.rankData = {
           "recentMatches": 30,
           "matchedThrough": "2026-12-20 01:55",
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": 6
+          "sourceCount": 9,
+          "sourceRank": 9
         }
       ],
       "rank": 9,
@@ -598,8 +606,8 @@ window.rankData = {
           "matchedThrough": "2026-12-21 22:36",
           "recentMatches": 30,
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": 5
+          "sourceCount": 9,
+          "sourceRank": 8
         }
       ],
       "rank": 10,
@@ -656,7 +664,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 6,
+          "sourceCount": 9,
           "sourceRank": null
         }
       ],
@@ -666,7 +674,7 @@ window.rankData = {
     {
       "name": "啦就是我",
       "tag": "67048",
-      "coverage": 2,
+      "coverage": 3,
       "comparisons": 14,
       "matches": 57,
       "wins": 24,
@@ -707,15 +715,19 @@ window.rankData = {
         },
         {
           "id": "啦就是我#67048",
-          "score": null,
+          "score": 1099,
           "metric": "预估海斗分",
           "url": "https://hexdata.com.cn/matchmaking-position",
-          "status": "当日查分额度已用完，待核对",
-          "asOf": "2026-12-23",
-          "region": null,
+          "status": "已核对当日平台战绩卡",
+          "asOf": "2026-12-24",
+          "region": "艾欧尼亚",
+          "tier": "白银 II",
+          "stability": "较低",
+          "recentMatches": 30,
+          "matchedThrough": "2026-12-21 00:49",
           "source": "Hexdata",
-          "sourceCount": 6,
-          "sourceRank": null
+          "sourceCount": 9,
+          "sourceRank": 7
         }
       ],
       "rank": 12,
@@ -772,11 +784,11 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 6,
+          "sourceCount": 9,
           "sourceRank": null
         }
       ],
-      "rank": 12,
+      "rank": 13,
       "provisional": false
     },
     {
@@ -830,11 +842,11 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 6,
+          "sourceCount": 9,
           "sourceRank": null
         }
       ],
-      "rank": 12,
+      "rank": 13,
       "provisional": false
     },
     {
@@ -888,7 +900,7 @@ window.rankData = {
           "asOf": "2026-12-23",
           "region": null,
           "source": "Hexdata",
-          "sourceCount": 6,
+          "sourceCount": 9,
           "sourceRank": null
         }
       ],
