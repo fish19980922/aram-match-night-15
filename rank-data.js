@@ -1,5 +1,5 @@
 window.rankData = {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "players": [
     {
       "name": "世界蛮黑的",
@@ -528,9 +528,15 @@ window.rankData = {
           "score": null,
           "metric": "预估海斗分",
           "url": "https://hexdata.com.cn/matchmaking-position",
-          "status": "当日查分额度已用完，待核对",
-          "asOf": "2026-12-23",
+          "status": "已见当日估分，待核对艾欧尼亚区服",
+          "asOf": "2026-12-24",
           "region": null,
+          "observedCard": {
+            "score": 784,
+            "queriedAt": "2026-12-24 10:01",
+            "matchedThrough": "2026-12-20 01:55",
+            "regionVerified": false
+          },
           "source": "Hexdata",
           "sourceCount": 5,
           "sourceRank": null

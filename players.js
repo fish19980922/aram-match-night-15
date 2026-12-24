@@ -22,6 +22,8 @@ function showRanking(){
     name.prepend(summonerAvatar(p.name,p.tag));
     name.append(element("span","#"+p.tag,"card-tag"));
     body.append(name,element("small",(p.provisional&&p.rank!==null?"暂排 · ":"")+p.coverage+"/3 家有效估分 · "+p.matches+" 场自定义"));
+    const pending=p.scores.find(s=>s.score===null && Number.isFinite(s.observedCard?.score));
+    if(pending)body.append(element("small",pending.source+" "+pending.observedCard.score+" 分 · 区服待核"));
     card.append(where,body);list.append(card);
   }
 }
@@ -41,7 +43,7 @@ function showPlayer(p){
   for(const s of p.scores){
     const row=element("div",undefined,"rating-row");
     const a=element("a",s.source);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";
-    const scoreText=s.score===null?"暂无分数":String(s.score)+(Number.isFinite(s.uncertainty)?" ± "+s.uncertainty:"");
+    const scoreText=s.score===null?(Number.isFinite(s.observedCard?.score)?s.observedCard.score+"（区服待核）":"暂无分数"):String(s.score)+(Number.isFinite(s.uncertainty)?" ± "+s.uncertainty:"");
     row.append(a,element("strong",scoreText));
     const meta=[s.metric,s.region,s.asOf&&"数据或查分日期 "+s.asOf].filter(Boolean);
     if(s.score!==null){meta.push("本组有分选手中第 "+s.sourceRank+" / "+s.sourceCount+" 名");}
